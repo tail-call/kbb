@@ -203,7 +203,8 @@ local bottomButtons = {
   {
     label = 'RES\nPWN',
     action = Action(function ()
-      Model.game.player.pixie:setIsFloating(not Model.game.player.pixie.isFloating)
+      Model.game:removeEntity(Model.game.player, true)
+      Model.game:addPlayer(require "Guy".makeLeader(Global.leaderSpawnLocation))
     end),
   },
 }
