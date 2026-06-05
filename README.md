@@ -12,8 +12,6 @@ See https://github.com/LuaLS/lua-language-server/wiki/Annotations
 
 You're a magical kobold princess. You lead your tribe to the prosperity.
 
-You have psy abilities, so your cursor has FOV just like you do.
-
 Game is an editable image.
 
 ## On deities
@@ -38,18 +36,28 @@ I decided I will only use tables for rulebook rather than functions because I wa
 
 Major goals:
 
-- [ ] MVP gameplay
+- [ ] MVP gameplay: Portal Sealer scenario
+  - [ ] Monster spawners appear randomly on the map
+  - [ ] You chase them and shut them down
+  - [ ] Monsters get increasingly more difficult
+  - [ ] World is randomly generated
+<!-- OLD PLAN
   - [ ] You are in the dungeon.
   - [ ] You pick up a Crystal Ball and now you can control people.
   - [ ] You help a guy switch a lever and he follows you.
   - [ ] You learn combat.
   - [ ] You learn about Power.
   - [ ] You learn to summon new guys.
+-->
 - [ ] MVP editor
 - [ ] Show to more people
 
 ## Bugs
 
+ - [ ] BUG: Slime spawners spawn slimes indefinitely
+ - [ ] BUG: saved game won't load
+ - [ ] BUG: healing rune is not passable
+      - [ ] BUG (possibly related): Text objects are not passable
  - [ ] BUG: Moving WASD while following a pathfinding path
             will cause you to teleport back on the path when you stop
  - [ ] BUG: Trying to pathfind an isolated grid square will cause
@@ -57,12 +65,12 @@ Major goals:
  - [ ] BUG: Not all controls are visible in edit mode (like Z for zooming)
  - [ ] BUG: Camera flies away to the corner of the world when you die
  - [ ] BUG: Life bars are positioned weirdly a lot of times
- - [ ] BUG: Game crashes when saving game if a squad is not empty
  - [ ] BUG: Vision source shape has a L-shaped notch at the left edge
- - [ ] BUG: Text objects are not passable
  - [ ] BUG: Text objects render over other objects
- - [ ] BUG: Game crashes when pressing any key in focus mode
  - [ ] BUG: Life bars are concealed behind other entities
+ - [ ] BUG: Life bars are visible in the fog of war (or maybe it's a fetaure?)
+ - [x] BUG: Game crashes when saving game if a squad is not empty
+ - [x] BUG: Game crashes when pressing any key in focus mode
 
 ## Quality of life
 

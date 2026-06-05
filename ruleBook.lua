@@ -119,6 +119,12 @@ ruleBook = {
       exec = function (game)
         game.resources:add { pretzels = 1 }
         game.stats:addScore(ruleBook.scoresTable.killedAnEnemy)
+        -- XXX Notify spawners, very clunkily
+        for _, entity in ipairs(game.entities) do
+          if entity.__module == 'Spawner' then
+            entity:onGuyRemoved(game, entity, nil)
+          end
+        end
       end,
     },
     {

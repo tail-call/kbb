@@ -222,6 +222,7 @@ function Guy.makeEvilGuy(pos)
 end
 
 ---@param pos core.Vector
+---@return Guy
 function Guy.makeSlime(pos)
   local tileset = require 'Tileset'.getTileset()
 

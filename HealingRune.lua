@@ -9,6 +9,7 @@ local HealingRune = Class {
   ---@type HealingRune
   index = {},
   tooltipText = function ()
+    -- BUG: this is not displayed anywhere
     return 'Healing rune'
   end,
 }

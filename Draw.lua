@@ -297,6 +297,18 @@ local function drawHealingRune(rune)
   )
 end
 
+---@param spawner Spawner
+local function drawSpawner(spawner)
+  -- XXX Doesn't look like a portal
+  local x, y = spawner.pos.x * TILE_WIDTH + TILE_WIDTH / 2, spawner.pos.y * TILE_HEIGHT + TILE_HEIGHT / 2
+  withColor(0, 1, 0, 0.5, function()
+    love.graphics.circle('fill', x, y, TILE_WIDTH / 3)
+  end)
+  withColor(1, 1, 1, 1, function()
+    love.graphics.circle('line', x, y, TILE_WIDTH / 3)
+  end)
+end
+
 ---@return number, number
 local function getCursorCoords()
   local x, y = love.graphics.inverseTransformPoint(
@@ -691,6 +703,11 @@ local function drawGame(game, drawState, ui, ambientColor)
       ---@cast entity HealingRune
       cullAndShade(entity, function ()
         drawHealingRune(entity)
+      end)
+    elseif className == 'Spawner' then
+      ---@cast entity Spawner
+      cullAndShade(entity, function ()
+        drawSpawner(entity)
       end)
     else
       error(string.format('drawing routine for class %s is not defined', className))

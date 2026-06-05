@@ -95,6 +95,11 @@ local Game = Class {
     removeEntity = function (self, entity, shouldGenerateEvent)
       require 'core.table'.maybeDrop(self.entities, entity)
 
+      if entity == nil then
+        print("game:removeEntity(): entity is nil!! why..")
+        return
+      end
+
       if entity.__module == 'Guy' then
         ---@cast entity Guy
         self.squad:removeFromSquad(entity)
@@ -467,6 +472,7 @@ function Game.updateGame(game, dt, movementDirections, visibility)
     return ruleBook.tileSpeeds[tile] or 1
   end
 
+  -- Update entities
   for _, entity in ipairs(game.entities) do
     if entity.__module == 'Guy' then
       ---@cast entity Guy
@@ -494,6 +500,11 @@ function Game.updateGame(game, dt, movementDirections, visibility)
 
       if not game:isFrozen(entity) then
         entity:behave(game.guyDelegate)
+      end
+    else
+      -- XXX ugh
+      if entity.update then
+        entity:update(dt)
       end
     end
   end

@@ -27,13 +27,15 @@ Implement an automated spawning system where a `Spawner` entity periodically gen
 - Uses `tileset.quads.slime` from `cal/Tileset.lua` for visual representation.
 
 ## Todo List
-- [ ] **Modify `Spawner.lua`**
-    - [ ] Update `slots` to include tracking for active slimes (e.g., an array of spawned `Guy` objects).
-    - [ ] Implement `update(self, dt)` logic for the 10-second timer.
-    - [ ] Implement the logic to spawn `Guy.makeSlime(self.pos)` when the count is $< 5$.
-    - [ ] Implement the logic to prune dead slimes from the tracking list or use `ruleBook` to detect removal.
-- [ ] **Modify `Commands.lua`**
-    - [ ] Add the `spawn_spawner` command to the `env` table.
-    - [ ] Implement the command using `spawnEntityAtCursor` with a factory function that returns a new `Spawner`.
+- [x] **Modify `Spawner.lua`**
+    - [x] Update `slots` to include tracking for active slimes (e.g., an array of spawned `Guy` objects).
+    - [x] Implement `update(self, dt)` logic for the 10-second timer.
+    - [x] Implement the logic to spawn `Guy.makeSlime(self.pos)` when the count is $< 5$.
+    - [x] Implement the logic to prune dead slimes from the tracking list or use `ruleBook` to detect removal.
+- [x] **Modify `Game.lua`**
+    - [x] Notify slime spawner about deaths
+- [x] **Modify `Commands.lua`**
+    - [x] Add the `spawn_spawner` command to the `env` table.
+    - [x] Implement the command using `spawnEntityAtCursor` with a factory function that returns a new `Spawner`.
 - [ ] **Modify `Draw.lua`**
     - [ ] Implement the drawing logic for the `Spawner` entity using vector graphics.

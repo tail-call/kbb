@@ -8,6 +8,7 @@
 ---@field helpTable table
 ---@field spawnHealingRune fun(a: number, b: number)
 ---@field spawnEntityAtCursor fun(spawner: fun(pos: core.Vector): Object2D)
+---@field spawnEntity fun(obj: Object2D)
 
 ---@param opts CommandsOptions
 ---@return table
@@ -20,6 +21,7 @@ local function new(opts)
   local noon = opts.noon or error('opts.noon is required', 2)
   local spawnHealingRune = opts.spawnHealingRune or error('opts.spawnHealingRune is required', 2)
   local spawnEntityAtCursor = opts.spawnEntityAtCursor or error('opts.spawnEntityAtCursor is required', 2)
+  local spawnEntity = opts.spawnEntity or error('opts.spawnEntity is required', 2)
   local helpTable = opts.helpTable or error('opts.helpTable is required', 2)
 
   -- Will be populated later
@@ -80,6 +82,13 @@ local function new(opts)
     sslm = function ()
       spawnEntityAtCursor(function (pos)
         return require "Guy".makeSlime(pos)
+      end)
+    end,
+    spawn_spawner = function ()
+      -- XXX Game class should have a method for this, also passing
+      -- a closure as an argument prevents proper serialization
+      spawnEntityAtCursor(function (pos)
+        return require "Spawner".new { pos = pos, spawn = spawnEntity }
       end)
     end,
     resetfog = function (value)

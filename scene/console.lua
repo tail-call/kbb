@@ -75,6 +75,9 @@ OnKeyPressed(function (key, scancode, isrepeat)
         spawnEntityAtCursor = function (spawner)
           game:addEntity(spawner(game.cursorPos))
         end,
+        spawnEntity = function (obj)
+          game:addEntity(obj)
+        end,
       }
 
       setfenv(chunk, require 'Commands'.new(opts))
