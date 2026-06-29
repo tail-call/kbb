@@ -37,5 +37,5 @@ Implement an automated spawning system where a `Spawner` entity periodically gen
 - [x] **Modify `Commands.lua`**
     - [x] Add the `spawn_spawner` command to the `env` table.
     - [x] Implement the command using `spawnEntityAtCursor` with a factory function that returns a new `Spawner`.
-- [ ] **Modify `Draw.lua`**
-    - [ ] Implement the drawing logic for the `Spawner` entity using vector graphics.
+- [x] **Modify `Draw.lua`**
+    - [x] Implement the drawing logic for the `Spawner` entity using vector graphics.
